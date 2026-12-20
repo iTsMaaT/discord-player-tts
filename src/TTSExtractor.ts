@@ -37,7 +37,13 @@ export class TTSExtractor extends BaseExtractor<TTSExtractorOptions> {
     }
 
     async validate(query: string, type: SearchQueryType & "tts"): Promise<boolean> {
-        return typeof query === "string" && (type === "tts" || new URL(query).protocol === "tts:");
+        if (typeof query !== "string") return false;
+        if (type === "tts") return true;
+        try {
+            return new URL(query).protocol === "tts:";
+        } catch {
+            return false;
+        }
     }    
 
     async handle(query: string, context: ExtractorSearchContext): Promise<ExtractorInfo> {
